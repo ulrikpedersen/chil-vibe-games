@@ -6,11 +6,12 @@ Small, cheerful browser games, vibe-coded for fun and published on GitHub Pages:
 ## House rules
 
 - Plain HTML, CSS and JavaScript. No build step, no package manager, no framework. What is in the repo is exactly what gets served.
-- Work directly on `main`. No branches or pull requests, unless Ulrik asks for one for a specific purpose, feature or game.
+- Work directly on `main`. No branches or pull requests, unless the vibe coder 😎 asks for one for a specific purpose, feature or game.
 - No versioning scheme, test harness or CI. Make the change, play it, push it.
 - Play the game yourself before shipping. That one is not optional.
 - Phones first: portrait, touch, about 390 px wide. It must also work with a mouse and keyboard.
 - The repo and the site are public. No secrets, keys or personal details.
+- The human in charge is "the vibe coder 😎". Use that, never their real name, in files, commits and pull requests.
 
 ## Games
 
@@ -55,7 +56,7 @@ Build it on `main` and push as often as you like. Until it is linked, only peopl
    git add -A && git commit -m "Add <Game Name>"
    git push origin main
    ```
-4. **Let Ulrik play it** at `https://ulrikpedersen.github.io/chil-vibe-games/<game-name>/`. To log rounds for tuning, also publish the folder to a private claude.ai page. Fix and push until Ulrik confirms it is basically playable. Do not link it before that.
+4. **Let the vibe coder 😎 play it** at `https://ulrikpedersen.github.io/chil-vibe-games/<game-name>/`. To log rounds for tuning, also publish the folder to a private claude.ai page. Fix and push until they confirm it is basically playable. Do not link it before that.
 5. **Make the art** in `<game-name>/art/`: two or three portrait screenshots from real play (600 x 1200 WebP) and a few cut-out pictures of its characters.
 6. **Deploy it: push the landing page change.** In `index.html`, copy the block between the `GAME: ribbit-orbit` and `END GAME` comments and paste it above the other games. Change the text, pictures, links and the three colours in its `style`. Set `--top` of the first game as the `fill` of the hero's wavy edge too, so the colours meet. Look at the page at phone and desktop width, and click every link.
    Add the game to the Games table above, then commit and push `main`.
@@ -63,11 +64,11 @@ Build it on `main` and push as often as you like. Until it is linked, only peopl
 
 ### An update to a game that is already linked
 
-A push reaches players straight away, so Ulrik tries it first.
+A push reaches players straight away, so the vibe coder 😎 tries it first.
 
 1. Make the change and play it locally, as in step 2 above.
-2. Publish the game folder to its private claude.ai page (the same page each time, one per version) and send Ulrik the link. Rounds played there are logged, so read them and tune the difficulty if needed.
-3. When Ulrik gives the word for this update, commit, push `main` and check it live.
+2. Publish the game folder to its private claude.ai page (the same page each time, one per version) and send the vibe coder the link. Rounds played there are logged, so read them and tune the difficulty if needed.
+3. When the vibe coder gives the word for this update, commit, push `main` and check it live.
 
 To undo a bad release, run `git revert HEAD && git push origin main`.
 
