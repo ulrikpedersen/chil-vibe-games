@@ -108,7 +108,7 @@ function drawFrog(t){
   // Somersaults turn around the middle of the body, not the feet
   const spin=air&&G.flip&&!calm?clamp(G.dist/190,0,1):0,turn=drop&&!calm?G.dist*.018:G.flip*TAU*spin*(2-spin);body.position.set(0,turn?13:0,0);body.rotation.x=turn;if(turn)body.position.add(v1.set(0,-13,0).applyEuler(body.rotation));
   puddle.visible=!air&&G.on.twist==='sticky';if(puddle.visible){const k=G.on.loose?.72:1+Math.sin(t*4)*.05;puddle.scale.set(k,G.on.loose?.6:1.15,k)}
-  frog.sit.visible=!air;const arms=air||(G.fever>0&&play);
+  const arms=air||(G.fever>0&&play);frog.sit.visible=!air;frog.front.visible=!arms;
   frog.legs.forEach((l,i)=>{const m=i?1:-1;l.visible=air;l.rotation.set(Math.sin(t*(scared?34:20)+m)*(scared?.45:.14),0,m*(scared?.3:.08))});
   frog.arms.forEach((l,i)=>{const m=i?1:-1;l.visible=arms;l.rotation.z=m*(Math.sin(t*(scared?38:16)+m*2)*(scared?.7:.3)+.1)});
   const puff=Math.sin(clamp(G.puff/.45,0,1)*Math.PI);frog.throat.visible=puff>.02;frog.throat.scale.set(8+puff*5,4+puff*8,5+puff*6);

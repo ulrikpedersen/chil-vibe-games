@@ -136,7 +136,8 @@ function frog(){
   o.mouth=model([[ball,'#c93474',[0,0,0],1],[ball,'#ff8fa0',[0,-.45,.3],[.6,.45,.8]]]);o.mouth.position.set(0,14.5,12);b.add(o.smile,o.mouth);
   o.cheeks=[-1,1].map(m=>{const c=model([[small,'#ff8fa0',[0,0,0],[1,.8,.6]]],null);c.position.set(m*11.2,15.2,8.6);b.add(c);return c});
   const toes=(x,y,z,m,c)=>[-1,0,1].map(t=>[small,c,[x+t*2.6+m,y,z+2-Math.abs(t)],[2,1.7,2.6]]);
-  o.sit=model([...mirror(m=>[[ball,SHADE,[m*14,6.5,-1],[6.5,7,9]],[small,SHADE,[m*16,1.8,6],[5.5,1.9,6]],...toes(m*17,1.5,11,m,SKIN),limb([m*10,12,8],[m*7.5,1.5,13],2.6,SHADE),...toes(m*7.5,1.4,13.5,0,SKIN)])],THICK);b.add(o.sit);
+  o.sit=model([...mirror(m=>[[ball,SHADE,[m*14,6.5,-1],[6.5,7,9]],[small,SHADE,[m*16,1.8,6],[5.5,1.9,6]],...toes(m*17,1.5,11,m,SKIN)])],THICK);
+  o.front=model([...mirror(m=>[limb([m*10,12,8],[m*7.5,1.5,13],2.6,SHADE),...toes(m*7.5,1.4,13.5,0,SKIN)])],THICK);b.add(o.sit,o.front); // front legs, hidden while the arms wave
   o.legs=[-1,1].map(m=>{const l=model([limb([0,0,0],[m*8,-13,-1],3.6,SHADE),limb([m*8,-13,-1],[m*2,-26,-3],3,SHADE),[small,SKIN,[m*4,-29,-1],[5.5,2.4,5]],...toes(m*6,-30,2,m,SKIN)],THICK);l.position.set(m*8,7,-1);b.add(l);return l});
   o.arms=[-1,1].map(m=>{const l=model([limb([0,0,0],[m*12,5,2],2.8,SHADE),[small,SKIN,[m*13.5,6,2.4],[3.4,3.4,2.6]]],THICK);l.position.set(m*12,13,5);b.add(l);return l});
   o.hat=new THREE.Group();o.hat.position.set(0,30,-3);b.add(o.hat);
