@@ -6,7 +6,8 @@ Small, cheerful browser games, vibe-coded for fun and published on GitHub Pages:
 ## House rules
 
 - Plain HTML, CSS and JavaScript. No build step, no package manager, no framework. What is in the repo is exactly what gets served.
-- No versioning scheme, test harness or CI. Make the change, play it, get Ulrik's go-ahead, ship it.
+- Work directly on `main`. No branches or pull requests, unless Ulrik asks for one for a specific purpose, feature or game.
+- No versioning scheme, test harness or CI. Make the change, play it, push it.
 - Play the game yourself before shipping. That one is not optional.
 - Phones first: portrait, touch, about 390 px wide. It must also work with a mouse and keyboard.
 - The repo and the site are public. No secrets, keys or personal details.
@@ -40,26 +41,35 @@ Both versions can log each round to a database, but only when they run as a clau
 
 ## Deploy a game
 
-GitHub Pages serves the root of the `main` branch. **Whatever lands on `main` is live a minute or so later.**
+GitHub Pages serves the root of the `main` branch. Every push to `main` is online a minute or so later, at a public address. What makes a new game *launched* is its link on the landing page.
 
-Ulrik tries every update first. Nothing goes to `main` until they have played it on the game's private claude.ai page and given the word for that update. One go-ahead covers one update.
+### A brand new game
+
+Build it on `main` and push as often as you like. Until it is linked, only people who know the address will find it.
 
 1. **Add the game** in `<game-name>/`, with an `index.html`. Use relative paths (`js/game.js`, never `/js/game.js`), because the site lives under `/chil-vibe-games/`. File names are case-sensitive.
 2. **Play it locally.** From the repo root run `python3 -m http.server 8000`, then open `http://localhost:8000/<game-name>/`. Play a few rounds at phone size and check the browser console for errors.
-3. **Let Ulrik try it.** Publish the game folder to its private claude.ai page (the same page each time, one per version), send Ulrik the link and wait. Rounds played there are logged, so read them and tune the difficulty if needed. Carry on only when Ulrik says to. For a brand new game, that means Ulrik has played it and confirmed it is basically playable.
-4. **Make the art** in `<game-name>/art/`: two or three portrait screenshots from real play (600 x 1200 WebP) and a few cut-out pictures of its characters.
-5. **Add a brand new game to the landing page, and only now.** Never link a game here before Ulrik has confirmed it in step 3. In `index.html`, copy the block between the `GAME: ribbit-orbit` and `END GAME` comments and paste it above the other games. Change the text, pictures, links and the three colours in its `style`. Set `--top` of the first game as the `fill` of the hero's wavy edge too, so the colours meet. Look at the page at phone and desktop width, and click every link.
-6. **Add it to the Games table** above.
-7. **Ship it:**
+3. **Push it, unlinked:**
    ```sh
    git switch main && git pull
    git add -A && git commit -m "Add <Game Name>"
    git push origin main
    ```
-   If you work on a branch, or are not allowed to push to `main`, open a pull request. Merging it deploys, so it needs the same go-ahead.
-8. **Check it live.** Wait a minute, open `https://ulrikpedersen.github.io/chil-vibe-games/<game-name>/` and play one round. If the old version shows, reload: browsers may keep files for up to 10 minutes.
+4. **Let Ulrik play it** at `https://ulrikpedersen.github.io/chil-vibe-games/<game-name>/`. To log rounds for tuning, also publish the folder to a private claude.ai page. Fix and push until Ulrik confirms it is basically playable. Do not link it before that.
+5. **Make the art** in `<game-name>/art/`: two or three portrait screenshots from real play (600 x 1200 WebP) and a few cut-out pictures of its characters.
+6. **Deploy it: push the landing page change.** In `index.html`, copy the block between the `GAME: ribbit-orbit` and `END GAME` comments and paste it above the other games. Change the text, pictures, links and the three colours in its `style`. Set `--top` of the first game as the `fill` of the hero's wavy edge too, so the colours meet. Look at the page at phone and desktop width, and click every link.
+   Add the game to the Games table above, then commit and push `main`.
+7. **Check it live.** Wait a minute, open the landing page, follow the new link and play one round. If the old version shows, reload: browsers may keep files for up to 10 minutes.
 
-To update a game, do steps 2, 3, 7 and 8. To undo a bad release, run `git revert HEAD && git push origin main`.
+### An update to a game that is already linked
+
+A push reaches players straight away, so Ulrik tries it first.
+
+1. Make the change and play it locally, as in step 2 above.
+2. Publish the game folder to its private claude.ai page (the same page each time, one per version) and send Ulrik the link. Rounds played there are logged, so read them and tune the difficulty if needed.
+3. When Ulrik gives the word for this update, commit, push `main` and check it live.
+
+To undo a bad release, run `git revert HEAD && git push origin main`.
 
 ### If nothing shows up
 
