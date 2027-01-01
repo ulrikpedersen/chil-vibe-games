@@ -46,10 +46,10 @@ Ulrik tries every update first. Nothing goes to `main` until they have played it
 
 1. **Add the game** in `<game-name>/`, with an `index.html`. Use relative paths (`js/game.js`, never `/js/game.js`), because the site lives under `/chil-vibe-games/`. File names are case-sensitive.
 2. **Play it locally.** From the repo root run `python3 -m http.server 8000`, then open `http://localhost:8000/<game-name>/`. Play a few rounds at phone size and check the browser console for errors.
-3. **Make the art** in `<game-name>/art/`: two or three portrait screenshots from real play (600 x 1200 WebP) and a few cut-out pictures of its characters.
-4. **Add it to the landing page.** In `index.html`, copy the block between the `GAME: ribbit-orbit` and `END GAME` comments and paste it above the other games. Change the text, pictures, links and the three colours in its `style`. Set `--top` of the first game as the `fill` of the hero's wavy edge too, so the colours meet. Look at the page at phone and desktop width, and click every link.
-5. **Add it to the Games table** above.
-6. **Let Ulrik try it first.** Publish the game folder to its private claude.ai page (the same page each time, one per version), send Ulrik the link and wait. Rounds played there are logged, so read them and tune the difficulty if needed. Carry on only when Ulrik says to ship this update.
+3. **Let Ulrik try it.** Publish the game folder to its private claude.ai page (the same page each time, one per version), send Ulrik the link and wait. Rounds played there are logged, so read them and tune the difficulty if needed. Carry on only when Ulrik says to. For a brand new game, that means Ulrik has played it and confirmed it is basically playable.
+4. **Make the art** in `<game-name>/art/`: two or three portrait screenshots from real play (600 x 1200 WebP) and a few cut-out pictures of its characters.
+5. **Add a brand new game to the landing page, and only now.** Never link a game here before Ulrik has confirmed it in step 3. In `index.html`, copy the block between the `GAME: ribbit-orbit` and `END GAME` comments and paste it above the other games. Change the text, pictures, links and the three colours in its `style`. Set `--top` of the first game as the `fill` of the hero's wavy edge too, so the colours meet. Look at the page at phone and desktop width, and click every link.
+6. **Add it to the Games table** above.
 7. **Ship it:**
    ```sh
    git switch main && git pull
@@ -59,7 +59,7 @@ Ulrik tries every update first. Nothing goes to `main` until they have played it
    If you work on a branch, or are not allowed to push to `main`, open a pull request. Merging it deploys, so it needs the same go-ahead.
 8. **Check it live.** Wait a minute, open `https://ulrikpedersen.github.io/chil-vibe-games/<game-name>/` and play one round. If the old version shows, reload: browsers may keep files for up to 10 minutes.
 
-To update a game, do steps 2, 6, 7 and 8. To undo a bad release, run `git revert HEAD && git push origin main`.
+To update a game, do steps 2, 3, 7 and 8. To undo a bad release, run `git revert HEAD && git push origin main`.
 
 ### If nothing shows up
 
