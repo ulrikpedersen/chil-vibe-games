@@ -19,7 +19,7 @@ Newest first. Keep this table up to date.
 
 | Game | Folder | What it is | Play |
 | --- | --- | --- | --- |
-| Ribbit Orbit | `ribbit-orbit/` | One-tap endless planet hopper with a frog | [v2, 3D](https://ulrikpedersen.github.io/chil-vibe-games/ribbit-orbit/v2/) · [v1, 2D](https://ulrikpedersen.github.io/chil-vibe-games/ribbit-orbit/v1/) |
+| Ribbitational Pull | `ribbitational-pull/` | One-tap endless planet hopper with a frog | [v2, 3D](https://ulrikpedersen.github.io/chil-vibe-games/ribbitational-pull/v2/) · [v1, 2D](https://ulrikpedersen.github.io/chil-vibe-games/ribbitational-pull/v1/) |
 
 ## Structure
 
@@ -32,11 +32,11 @@ site/               landing page style, cloud and share image
 .nojekyll           tells GitHub Pages to serve the files untouched
 ```
 
-A game with several playable versions gets a subfolder for each, as Ribbit Orbit does:
+A game with several playable versions gets a subfolder for each, as Ribbitational Pull does:
 
-- `ribbit-orbit/v1/`: the original 2D canvas game, all in one file. Feel and difficulty numbers are in `TUNE` at the top of its script.
-- `ribbit-orbit/v2/`: the 3D version and the one to keep improving. `js/config.js` has the tuning numbers and planet twists, `js/game.js` the rules, `js/models.js` the 3D shapes and `js/view.js` the drawing. Only the last two know about three.js, which loads from jsDelivr at a pinned version.
-- `ribbit-orbit/index.html`: redirects to `v2/`.
+- `ribbitational-pull/v1/`: the original 2D canvas game, all in one file. Feel and difficulty numbers are in `TUNE` at the top of its script.
+- `ribbitational-pull/v2/`: the 3D version and the one to keep improving. `js/config.js` has the tuning numbers and planet twists, `js/game.js` the rules, `js/models.js` the 3D shapes and `js/view.js` the drawing. Only the last two know about three.js, which loads from jsDelivr at a pinned version.
+- `ribbitational-pull/index.html`: redirects to `v2/`.
 
 Both versions can log each round to a database, but only when they run as a claude.ai page. On GitHub Pages there is no database: the latest 30 rounds stay in the player's own browser and nothing is sent anywhere.
 
@@ -64,9 +64,9 @@ When in doubt, leave it out and make our own. If something doubtful is already i
 
 | What | Where | License | Source | How |
 | --- | --- | --- | --- | --- |
-| three.js 0.187.0 | `ribbit-orbit/v2/` | MIT | [mrdoob/three.js](https://github.com/mrdoob/three.js) | Loaded from jsDelivr |
-| Nunito | Landing page, Ribbit Orbit | SIL OFL 1.1 | [Google Fonts](https://fonts.google.com/specimen/Nunito) | Loaded from Google Fonts |
-| Titan One | Landing page, Ribbit Orbit | SIL OFL 1.1 | [Google Fonts](https://fonts.google.com/specimen/Titan+One) | Loaded from Google Fonts |
+| three.js 0.187.0 | `ribbitational-pull/v2/` | MIT | [mrdoob/three.js](https://github.com/mrdoob/three.js) | Loaded from jsDelivr |
+| Nunito | Landing page, Ribbitational Pull | SIL OFL 1.1 | [Google Fonts](https://fonts.google.com/specimen/Nunito) | Loaded from Google Fonts |
+| Titan One | Landing page, Ribbitational Pull | SIL OFL 1.1 | [Google Fonts](https://fonts.google.com/specimen/Titan+One) | Loaded from Google Fonts |
 
 Everything else, including all artwork, 3D models and sounds, was made for this project.
 
@@ -88,7 +88,7 @@ Build it on `main` and push as often as you like. Until it is linked, only peopl
    ```
 4. **Let the vibe coder 😎 play it** at `https://ulrikpedersen.github.io/chil-vibe-games/<game-name>/`. To log rounds for tuning, also publish the folder to a private claude.ai page. Fix and push until they confirm it is basically playable. Do not link it before that.
 5. **Make the art** in `<game-name>/art/`: two or three portrait screenshots from real play (600 x 1200 WebP) and a few cut-out pictures of its characters.
-6. **Deploy it: push the landing page change.** First check the game against [Licensing and copyright](#licensing-and-copyright), including its name. In `index.html`, copy the block between the `GAME: ribbit-orbit` and `END GAME` comments and paste it above the other games. Change the text, pictures, links and the three colours in its `style`. Set `--top` of the first game as the `fill` of the hero's wavy edge too, so the colours meet. Look at the page at phone and desktop width, and click every link.
+6. **Deploy it: push the landing page change.** First check the game against [Licensing and copyright](#licensing-and-copyright), including its name. In `index.html`, copy the block between the `GAME: ribbitational-pull` and `END GAME` comments and paste it above the other games. Change the text, pictures, links and the three colours in its `style`. Set `--top` of the first game as the `fill` of the hero's wavy edge too, so the colours meet. Look at the page at phone and desktop width, and click every link.
    Add the game to the Games table above, then commit and push `main`.
 7. **Check it live.** Wait a minute, open the landing page, follow the new link and play one round. If the old version shows, reload: browsers may keep files for up to 10 minutes.
 
