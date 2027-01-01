@@ -40,6 +40,36 @@ A game with several playable versions gets a subfolder for each, as Ribbit Orbit
 
 Both versions can log each round to a database, but only when they run as a claude.ai page. On GitHub Pages there is no database: the latest 30 rounds stay in the player's own browser and nothing is sent anywhere.
 
+## Licensing and copyright
+
+The repo is under the [MIT license](LICENSE) and the games are public. Everything in it must be ours to give away, or come with a license that allows that.
+
+- **Make it ourselves by default.** Draw art in code, build 3D models from simple shapes, synthesise sounds, write our own text and tunes. Artwork generated for the game in our own chats is fine.
+- **Inspired by is fine, copied is not.** Game ideas and rules are free to borrow. Never copy another game's art, characters, music, sounds, text, level layouts or code, and don't trace or closely imitate them. No characters, logos or brands from existing games, films or companies.
+- **Check the name.** Search for a new game's name before launch, and pick another if a game already uses it.
+- **Anything from outside gets checked before it goes in**, whether it is committed or loaded from a link: images, fonts, sounds, music, models, code snippets and libraries. Find the license at the original source, read it, and add a row to the table below.
+
+| License | Use it? |
+| --- | --- |
+| CC0, public domain, MIT, BSD, ISC, Apache 2.0, zlib | Yes. Keep the copyright and license notices that it asks for. |
+| SIL Open Font License | Yes, for fonts. Include the license text if the font files are in the repo. |
+| CC BY | Yes, with a visible credit: author, title, source link, license link and what we changed. |
+| CC BY-SA, GPL, LGPL, AGPL, MPL | Ask the vibe coder 😎 first. They put conditions on what we share. |
+| Anything "non-commercial" or "no derivatives" | No. It clashes with MIT, which allows both. |
+| No license, unclear license, "free to download", "found on Google" | No. Without a license, all rights are reserved. |
+
+When in doubt, leave it out and make our own. If something doubtful is already in the repo, tell the vibe coder 😎 straight away.
+
+### What we use from elsewhere
+
+| What | Where | License | Source | How |
+| --- | --- | --- | --- | --- |
+| three.js 0.187.0 | `ribbit-orbit/v2/` | MIT | [mrdoob/three.js](https://github.com/mrdoob/three.js) | Loaded from jsDelivr |
+| Nunito | Landing page, Ribbit Orbit | SIL OFL 1.1 | [Google Fonts](https://fonts.google.com/specimen/Nunito) | Loaded from Google Fonts |
+| Titan One | Landing page, Ribbit Orbit | SIL OFL 1.1 | [Google Fonts](https://fonts.google.com/specimen/Titan+One) | Loaded from Google Fonts |
+
+Everything else, including all artwork, 3D models and sounds, was made for this project.
+
 ## Deploy a game
 
 GitHub Pages serves the root of the `main` branch. Every push to `main` is online a minute or so later, at a public address. What makes a new game *launched* is its link on the landing page.
@@ -58,7 +88,7 @@ Build it on `main` and push as often as you like. Until it is linked, only peopl
    ```
 4. **Let the vibe coder 😎 play it** at `https://ulrikpedersen.github.io/chil-vibe-games/<game-name>/`. To log rounds for tuning, also publish the folder to a private claude.ai page. Fix and push until they confirm it is basically playable. Do not link it before that.
 5. **Make the art** in `<game-name>/art/`: two or three portrait screenshots from real play (600 x 1200 WebP) and a few cut-out pictures of its characters.
-6. **Deploy it: push the landing page change.** In `index.html`, copy the block between the `GAME: ribbit-orbit` and `END GAME` comments and paste it above the other games. Change the text, pictures, links and the three colours in its `style`. Set `--top` of the first game as the `fill` of the hero's wavy edge too, so the colours meet. Look at the page at phone and desktop width, and click every link.
+6. **Deploy it: push the landing page change.** First check the game against [Licensing and copyright](#licensing-and-copyright), including its name. In `index.html`, copy the block between the `GAME: ribbit-orbit` and `END GAME` comments and paste it above the other games. Change the text, pictures, links and the three colours in its `style`. Set `--top` of the first game as the `fill` of the hero's wavy edge too, so the colours meet. Look at the page at phone and desktop width, and click every link.
    Add the game to the Games table above, then commit and push `main`.
 7. **Check it live.** Wait a minute, open the landing page, follow the new link and play one round. If the old version shows, reload: browsers may keep files for up to 10 minutes.
 
