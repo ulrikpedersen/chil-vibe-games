@@ -35,6 +35,8 @@ const hero={maren:cast('maren',.9,0),tilly:cast('tilly',.9,0)},heroShadow=shadow
 const newts=[cast('newt',.85),cast('newt',.85)],gloria=cast('gloria',.85,40),dustin=cast('dustin',.72,0),wick=cast('wick',.56,0),chester=cast('chester',.72,26),ginger=cast('ginger',.8,0),biscuit=cast('biscuit',.66,24),baron=cast('baron',1.220,46);
 for(const a of[biscuit])a.in.children[2]&&0;
 const pal={newt:newts[1],gloria,wick,dustin,chester,ginger};
+// A little speech bubble over anyone who can be asked again
+const again=L.TALKERS.filter(q=>q.pal&&q.key!=='chester').map(q=>{const m=label(44,38,g=>{g.fillStyle='#fff6e3';g.strokeStyle=INK;g.lineWidth=3.500;g.lineJoin='round';g.beginPath();g.roundRect(4,4,36,22,9);g.fill();g.stroke();g.beginPath();g.moveTo(16,25);g.lineTo(19,34);g.lineTo(26,25);g.fill();g.beginPath();g.moveTo(15.500,26.500);g.lineTo(19,34);g.lineTo(27,26.500);g.stroke();g.fillStyle=INK;for(const x of[14,22,30]){g.beginPath();g.arc(x,15,2.600,0,TAU);g.fill()}});m.visible=false;scene.add(m);return{q,m,y:{newt:128,gloria:128,biscuit:86,dustin:112,wick:112}[q.pal]}});
 const pests=new Map(),turned=[],buds=L.BUDS.map(([x,y])=>{const b=P.bud();at(b.o,x,y,-14);b.o.scale.setScalar(1.150);scene.add(b.o);return b}),shrooms=L.SHROOMS.map(([x,y])=>{const b=P.shroom();at(b.o,x,y,0);scene.add(b.o);b.hit=-9;return b});
 const chests=L.CHESTS.map(c=>{if(c.chester)return null;const b=P.chest();at(b.o,c.x,c.y,-16);scene.add(b.o);return b});
 const tray=P.tray(L.TRAY.w),door=P.door(),lever=P.lever(),map=P.mapProp(),hearts=L.HEARTS.map(([x,y])=>{const h=P.heart();at(h,x,y,0);scene.add(h);return h});
@@ -125,6 +127,7 @@ function draw(G,dt,playing){
   if(G.won&&Math.abs(p.x-L.CUSHION.x)>1500)for(const[k]of L.PARTY)if(!['dustin','wick'].includes(k))party(k);
   if(!G.won){place(ginger,L.CUSHION.x,G.cushion-19,-4);if(p.ride==='cushion')ginger.tick(t,1.500-.0001);ginger.in.position.y=p.ride==='cushion'?-32:0;ginger.in.position.z=-22}
   const bs=G.door?[L.SWITCH.x,L.SWITCH.y+16,-18]:[L.SWITCH.x-62,L.SWITCH.y,-38];place(biscuit,...bs);lever.position.y=L.SWITCH.y-(G.door?7:0);door.position.y=lerp(door.position.y,G.door?L.DOOR.y0-620:L.DOOR.y0,1-Math.exp(-dt*3));door.visible=Math.abs(cam.x-5025)<viewW;
+  set.was[0].visible=!!G.dustin;set.was[1].visible=!!G.wick;for(const{q,m,y}of again){m.visible=!!G.said[q.key]&&G.say?.key!==q.key&&(!q.when||!!q.when(G))&&Math.abs(q.x-cam.x)<viewW/2+60;if(m.visible)m.position.set(q.x+(q.pal==='biscuit'&&!G.door?-62:0),q.y+y+sin(t*3+q.x)*4,-20)}
   map.visible=!G.map;map.position.set(L.MAP.x,L.MAP.y+sin(t*2.500)*6,0);map.rotation.y=sin(t*1.300)*.5;
   tray.position.set(trayX(G),L.TRAY.y,0);tray.rotation.z=sin(t*1.700)*.015;
 

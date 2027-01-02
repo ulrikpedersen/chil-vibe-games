@@ -48,4 +48,14 @@ export const NEWT=[
   {x:7230,y:60,say:'He’s a rubber stamp, so jump his shockwaves. After a few stamps he runs out of ink. Then get him!'}];
 export const DUSTIN={x:1790,y:0,say:'I’m Dustin. Tap {jump} again in mid-air and I’ll give you a b... a b... ACHOO! A boost.'};
 export const WICK={x:3400,y:0,say:'Dark? Not on my watch. I’m Wick. Stay close and I’ll show you what’s hidden.'};
+// Everyone who has something to say at a fixed place. It shows when you arrive, stays while you stand there, and comes back when you do.
+const DOOR_TEXT='(Biscuit has sat on the map. The switch is down. You’re not getting the map back.)';
+export const TALKERS=[
+  ...NEWT.map((n,i)=>({...n,key:'newt'+i,pal:'newt',who:'Professor Newt',r:160})),
+  {...DUSTIN,key:'dustin',pal:'dustin',who:'Dustin',r:70},{...WICK,key:'wick',pal:'wick',who:'Wick',r:70},
+  ...GLORIA.map((g,i)=>({...g,key:'gloria'+i,pal:'gloria',who:'Gloria',r:70})),
+  {...CHESTS[1],key:'chester',pal:'chester',who:'Chester',r:38,say:'I’m a normal che... oh, who am I kidding. HUG! Here’s a boot I found.'},
+  {...SWITCH,key:'biscuit',pal:'biscuit',who:'Biscuit',r:70,when:G=>!G.door&&!G.map,say:'(Biscuit won’t sit on a plain old switch. Biscuit might sit on a map.)'},
+  {...SWITCH,key:'biscuit2',pal:'biscuit',who:'Biscuit',r:70,when:G=>G.door,say:DOOR_TEXT},
+  ...HOOTS.map(h=>({...h,key:'hoot-'+h.id,who:'A hoot!',r:h.r,when:G=>G.hoots[h.id]}))];
 export const PARTY=[['newt',8270],['gloria',8385],['wick',8580],['dustin',8665],['chester',8750],['ginger',8860]];

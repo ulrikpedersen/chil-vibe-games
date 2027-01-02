@@ -13,7 +13,7 @@ const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),toward=(v,to,d)=>v<to?Math.min(to
 const FIXED=[...L.GROUND.map(([x0,x1,y1,look])=>({x0,x1,y0:-700,y1,look})),...L.BLOCKS.map(([x0,x1,y0,y1,look])=>({x0,x1,y0,y1,look}))];
 const THIN=L.LEDGES.map(([x0,x1,y1,look])=>({x0,x1,y0:y1-14,y1,look,thin:true}));
 
-export function newGame(){return{t:0,hero:'maren',ev:[],say:null,said:{},hearts:TUNE.hearts,giggles:0,hoots:{},boot:false,falls:0,knocks:0,swaps:0,casts:0,bops:0,
+export function newGame(){return{t:0,hero:'maren',ev:[],say:null,said:{},near:null,queue:[],hearts:TUNE.hearts,giggles:0,hoots:{},boot:false,falls:0,knocks:0,swaps:0,casts:0,bops:0,
   p:{x:L.START,y:0,vx:0,vy:0,face:1,on:true,coyote:0,buf:0,air:1,wall:0,lastWall:0,lock:0,inv:0,castT:9,landT:9,wait:0,ride:null,safe:[L.START,0]},
   cp:{x:L.START,y:0,n:-1},dustin:false,wick:false,map:0,door:0,cushion:L.CUSHION.y0,
   got:L.GIGGLES.map(()=>0),loose:[],hp:L.HEARTS.map(()=>0),buds:L.BUDS.map(()=>0),chests:L.CHESTS.map(()=>0),
@@ -28,7 +28,7 @@ function solids(G){
   if(!G.door)s.push(L.DOOR);
   if(G.fight&&!G.won)s.push({x0:L.ARENA[0]-40,x1:L.ARENA[0],y0:60,y1:1400},{x0:L.ARENA[1],x1:L.ARENA[1]+40,y0:60,y1:1400});
   return s}
-const say=(G,who,text,secs=5)=>{G.say={who,text,until:G.t+secs}};
+const say=(G,who,text,secs=5,key)=>{G.say={who,text,key,from:G.t,until:G.t+secs}};
 const once=(G,key,who,text,secs)=>{if(G.said[key])return false;G.said[key]=1;say(G,who,text,secs);return true};
 
 export function swapHero(G){const p=G.p,to=G.hero==='maren'?'tilly':'maren',h=HERO[to];
@@ -102,17 +102,25 @@ export function step(G,I,dt){
   G.loose=G.loose.filter(g=>!g.got);
   L.HEARTS.forEach(([x,y],i)=>{if(!G.hp[i]&&G.hearts<TUNE.hearts&&near(x,y,22)){G.hp[i]=1;G.hearts++;G.ev.push(['heart',x,y])}});
   const by=(q,r=80)=>Math.abs(p.x-q.x)<r&&Math.abs(p.y-q.y)<130;
-  L.HOOTS.forEach(h=>{if(!G.hoots[h.id]&&Math.abs(p.x-h.x)<h.r&&Math.abs(p.y-h.y)<60&&p.on){G.hoots[h.id]=G.t;G.ev.push(['hoot',h.x,h.y+60,h.id]);say(G,'A hoot!',h.say,5)}});
-  L.NEWT.forEach((n,i)=>{if(by(n,120)&&once(G,'newt'+i,'Professor Newt',n.say,7))G.ev.push(['talk','newt'])});
-  if(!G.dustin&&by(L.DUSTIN,70)){G.dustin=G.t;once(G,'dustin','Dustin',L.DUSTIN.say,7);G.ev.push(['talk','dustin'],['join',L.DUSTIN.x,50])}
-  if(!G.wick&&by(L.WICK,70)){G.wick=G.t;once(G,'wick','Wick',L.WICK.say,6);G.ev.push(['talk','wick'],['join',L.WICK.x,50])}
-  L.GLORIA.forEach((g,i)=>{if(i>G.cp.n&&by(g,70)&&p.on){G.cp={x:g.x,y:g.y,n:i};G.hearts=TUNE.hearts;say(G,'Gloria',g.say,4);G.ev.push(['talk','gloria'],['save',g.x,g.y+100])}});
+  L.HOOTS.forEach(h=>{if(!G.hoots[h.id]&&Math.abs(p.x-h.x)<h.r&&Math.abs(p.y-h.y)<60&&p.on){G.hoots[h.id]=G.t;G.ev.push(['hoot',h.x,h.y+60,h.id])}});
+  if(!G.dustin&&by(L.DUSTIN,70)){G.dustin=G.t;G.ev.push(['join',L.DUSTIN.x,50])}
+  if(!G.wick&&by(L.WICK,70)){G.wick=G.t;G.ev.push(['join',L.WICK.x,50])}
+  L.GLORIA.forEach((g,i)=>{if(i>G.cp.n&&by(g,70)&&p.on){G.cp={x:g.x,y:g.y,n:i};G.hearts=TUNE.hearts;G.ev.push(['save',g.x,g.y+100])}});
   if(p.ride==='cushion'&&once(G,'ginger','Ginger','Purrrrrrrr.',2.5))G.ev.push(['talk','ginger']);
-  L.CHESTS.forEach((c,i)=>{if(!G.chests[i]&&by(c,38)){G.chests[i]=G.t;if(c.chester){G.boot=true;G.hearts=TUNE.hearts;say(G,'Chester','I’m a normal che... oh, who am I kidding. HUG! Here’s a boot I found.',5);G.ev.push(['talk','chester'],['heart',c.x,c.y+90])}else{G.ev.push(['chest',c.x,c.y+50]);for(let k=0;k<5;k++)G.loose.push({x:c.x,y:c.y+50,vx:(k-2)*90,vy:430,t:0})}}});
+  L.CHESTS.forEach((c,i)=>{if(!G.chests[i]&&by(c,38)){G.chests[i]=G.t;if(c.chester){G.boot=true;G.hearts=TUNE.hearts;G.ev.push(['heart',c.x,c.y+90])}else{G.ev.push(['chest',c.x,c.y+50]);for(let k=0;k<5;k++)G.loose.push({x:c.x,y:c.y+50,vx:(k-2)*90,vy:430,t:0})}}});
   if(!G.map&&near(L.MAP.x,L.MAP.y,26)){G.map=G.t;say(G,'Maren and Tilly','One Very Important Map. Somebody is bound to want to sit on this.',4.5);G.ev.push(['heart',L.MAP.x,L.MAP.y])}
-  if(!G.door&&by(L.SWITCH,70)&&p.on){if(G.map){G.door=G.t;say(G,'Biscuit','(Biscuit has sat on the map. The switch is down. You’re not getting the map back.)',5.5);G.ev.push(['talk','biscuit'],['door'])}else once(G,'biscuit','Biscuit','(Biscuit won’t sit on a plain old switch. Biscuit might sit on a map.)',5)}
+  if(!G.door&&by(L.SWITCH,70)&&p.on){if(G.map){G.door=G.t;G.ev.push(['door'])}}
   if(G.won&&p.x>L.FINISH&&!G.done){G.done=G.t;G.ev.push(['done'])}
-  if(G.say&&G.t>G.say.until)G.say=null}
+  talk(G,by)}
+
+// Who is talking. Something new always gets its turn, even if you have already run past. Anything else can be read again by going back.
+function talk(G,by){const S=G.say,old=S?G.t-S.from:9,open=k=>{const q=L.TALKERS.find(q=>q.key===k);G.said[k]=1;say(G,q.who,q.say,Math.max(3.500,1.500+q.say.length*.06),k);if(q.pal)G.ev.push(['talk',q.pal])};
+  const here=L.TALKERS.filter(q=>(!q.when||q.when(G))&&by(q,q.r));
+  for(const q of here)if(!G.said[q.key]&&!G.queue.includes(q.key))G.queue.push(q.key);
+  if(G.queue.length&&(!S||old>2.200)){open(G.queue.shift());G.near=G.say.key;return}
+  const now=here.find(q=>q.key===G.near)||here.sort((a,b)=>Math.abs(a.x-G.p.x)-Math.abs(b.x-G.p.x))[0];
+  if(now){if(S?.key===now.key)S.until=Math.max(S.until,G.t+1.200);else if(!G.queue.length&&G.said[now.key]&&(!S||S.key&&old>1))open(now.key)}
+  G.near=now?.key||null;if(G.say&&G.t>G.say.until)G.say=null}
 
 function pests(G,dt,hw,H){const p=G.p;
   for(const e of G.pests){if(e.dead||Math.abs(e.x-p.x)>900)continue;
