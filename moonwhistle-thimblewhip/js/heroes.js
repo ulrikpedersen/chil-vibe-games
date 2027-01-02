@@ -55,9 +55,9 @@ function tilly(){
   const spoon=at(model([[taper([[0,-8,0],[0,20,0]],[1.500,1.300],6,8),'#c98b4a'],[ball,'#c98b4a',[0,24,0],[4.600,6.200,2]],[ball,'#a86d35',[0,24,1.200],[3,4.400,1.200]]]),-14,-14.500,9);spoon.rotation.x=.2;L.add(spoon);
   const bits=puff(20,['#ffc93c','#3f9f8a','#ff8fb5','#fff3dc'],{from:[0,76,0],push:[0,22,8],spread:58,size:2.800,fall:12,life:1.400,start:.5});
   const top=group(...w.legs,w.body,w.upper,scarf),o=group(top,bits);
-  return{o,rig:{legs:w.legs,L,R,head,top,hang:[],curls:[...S,back]},tick(t,p){const k=bump(p,.45,1.700),h=hop(p,.45,.95,15)+hop(p,1,1.350,7);
+  return{o,rig:{legs:w.legs,L,R,head,top,hang:[],curls:[...S,back]},tick(t,p){const k=bump(p,.45,1.700),up=p=>hop(p,.45,.95,15)+hop(p,1,1.350,7),h=up(p),lag=clamp((up(p-.07)-h)*1.400,-8,8);
     at(top,0,h,0);top.scale.set(1+bump(p,0,.45)*.07+wob(p,1.350,.07),1-bump(p,0,.45)*.1-wob(p,1.350,.07)+sin(t*2.700)*.009,1);
-    const fizz=1+k*.42+wob(p,1.600,.22,18);S.forEach((s,i)=>{const m=i?1:-1;s.scale.setScalar(fizz);s.rotation.z=m*(sin(t*2.700+i)*.03+k*.28-h*.012);s.position.x=m*14});back.scale.setScalar(1+k*.14);fringe.position.y=sin(t*2.700)*.2;
+    const fizz=1+k*.42+wob(p,1.600,.22,18);S.forEach((s,i)=>{const m=i?1:-1;s.scale.setScalar(fizz);s.rotation.z=m*(sin(t*2.700+i)*.03+k*.28-h*.012);s.position.x=m*14;s.position.y=lag});back.position.y=lag*.5;back.scale.setScalar(1+k*.14);fringe.position.y=sin(t*2.700)*.2;
     hat.position.y=15.500+k*9+wob(p,1.600,2);hat.rotation.z=-.1+sin(t*1.900)*.03+(k?sin(t*20)*.07*k:0);
     head.rotation.z=sin(t*1.500)*.05;head.rotation.y=sin(t*.8+1)*.14;L.rotation.z=-.5-sin(t*2.700)*.06-k*1.200;R.rotation.z=.1+sin(t*2.700)*.06+k*1.500;eyes.children.forEach(e=>e.scale.set(1+k*.2,blink(t,1.700)*(1+k*.2),1));smile.scale.set(1+k*.5,1+k*1.300,1);bits.run(p)}}}
 
@@ -112,7 +112,7 @@ export const HEROES=[
     job:'Our other hero. She’s small enough for secret tunnels, and her curls bounce her off walls.',poke:'Wake up the magic curls'},
   {id:'ginger',name:'Ginger',role:'Cat, hovering',sky:['#7a3f8f','#ffb36b'],ground:'#5f9f7a',disc:'#ffe6b0',view:[46,138,120],build:ginger,spot:[-92,0,62,.68],
     bio:'Ginger has worked out how to float by purring, which saves walking. Every high place in the land belongs to Ginger.',
-    job:'Naps near hidden treasure. Give Ginger a stroke to ride the cushion up.',poke:'Stroke Ginger'},
+    job:'Hop onto the cushion and it floats you up somewhere interesting.',poke:'Stroke Ginger'},
   {id:'biscuit',name:'Biscuit',role:'Cat, head of sitting on things',sky:['#35557a','#e8c48a'],ground:'#7a8f5a',disc:'#fff0cc',view:[42,126,112],build:biscuit,spot:[88,0,62,.72],
     bio:'If you need to read it, Biscuit is sitting on it. Maps, spells and plans are all equally comfortable.',
-    job:'Sits on heavy switches to hold doors open, and knocks over anything breakable.',poke:'Leave a potion nearby'}];
+    job:'Holds doors open by sitting on switches, but only if there’s a map to sit on.',poke:'Leave a potion nearby'}];

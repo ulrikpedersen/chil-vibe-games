@@ -19,6 +19,7 @@ Newest first. Keep this table up to date.
 
 | Game | Folder | What it is | Play |
 | --- | --- | --- | --- |
+| Moonwhistle Thimblewhip | `moonwhistle-thimblewhip/` | Silly fantasy side-scroller with two trainee witches | [Play](https://ulrikpedersen.github.io/chil-vibe-games/moonwhistle-thimblewhip/) · [Characters](https://ulrikpedersen.github.io/chil-vibe-games/moonwhistle-thimblewhip/characters/) |
 | Ribbitational Pull | `ribbitational-pull/` | One-tap endless planet hopper with a frog | [v2, 3D](https://ulrikpedersen.github.io/chil-vibe-games/ribbitational-pull/v2/) · [v1, 2D](https://ulrikpedersen.github.io/chil-vibe-games/ribbitational-pull/v1/) |
 
 ## Structure
@@ -38,15 +39,16 @@ A game with several playable versions gets a subfolder for each, as Ribbitationa
 - `ribbitational-pull/v2/`: the 3D version and the one to keep improving. `js/config.js` has the tuning numbers and planet twists, `js/game.js` the rules, `js/models.js` the 3D shapes and `js/view.js` the drawing. Only the last two know about three.js, which loads from jsDelivr at a pinned version.
 - `ribbitational-pull/index.html`: redirects to `v2/`.
 
-Moonwhistle Thimblewhip (`moonwhistle-thimblewhip/`) is in progress and not linked from the landing page yet. It is a three.js side-scroller:
+Moonwhistle Thimblewhip (`moonwhistle-thimblewhip/`) is a three.js side-scroller with one level so far. That level is the introduction, so keep it fairly easy:
 
 - `js/level.js`: the whole level as plain lists (ground, ledges, pests, jokes). Start here to change the level or the words.
 - `js/game.js`: the rules, with feel and difficulty numbers in `TUNE`. It draws nothing, so it also runs in Node for quick simulations.
 - `js/heroes.js` and `js/cast.js`: the characters. `js/props.js` and `js/scenery.js`: everything else you can see. `js/kit.js`: shared cartoon materials and shapes.
 - `js/view.js` draws the game, `js/main.js` has the controls, `js/sound.js` the sounds and music, `js/log.js` the play log.
+- `characters/`: the "Meet the characters" page, which introduces the game on the landing page. It uses the game's own `js/heroes.js` and `js/cast.js`, so a change there shows up in both.
 - Keep photos of real people and pets out of the repo.
 
-Both versions of Ribbitational Pull can log each round to a database, but only when they run as a claude.ai page. On GitHub Pages there is no database: the latest 30 rounds stay in the player's own browser and nothing is sent anywhere.
+Moonwhistle Thimblewhip and both versions of Ribbitational Pull can log each round to a database, but only when they run as a claude.ai page. On GitHub Pages there is no database: the latest rounds stay in the player's own browser and nothing is sent anywhere.
 
 ## Licensing and copyright
 
@@ -97,7 +99,7 @@ Build it on `main` and push as often as you like. Until it is linked, only peopl
    ```
 4. **Let the vibe coder 😎 play it** at `https://ulrikpedersen.github.io/chil-vibe-games/<game-name>/`. To log rounds for tuning, also publish the folder to a private claude.ai page. Fix and push until they confirm it is basically playable. Do not link it before that.
 5. **Make the art** in `<game-name>/art/`: two or three portrait screenshots from real play (600 x 1200 WebP) and a few cut-out pictures of its characters.
-6. **Deploy it: push the landing page change.** First check the game against [Licensing and copyright](#licensing-and-copyright), including its name. In `index.html`, copy the block between the `GAME: ribbitational-pull` and `END GAME` comments and paste it above the other games. Change the text, pictures, links and the three colours in its `style`. Set `--top` of the first game as the `fill` of the hero's wavy edge too, so the colours meet. Look at the page at phone and desktop width, and click every link.
+6. **Deploy it: push the landing page change.** First check the game against [Licensing and copyright](#licensing-and-copyright), including its name. In `index.html`, copy the block between the `GAME: ...` and `END GAME` comments and paste it above the other games. Change the text, pictures, links and the three colours in its `style`. Set `--top` of the first game as the `fill` of the hero's wavy edge too, so the colours meet. Look at the page at phone and desktop width, and click every link.
    Add the game to the Games table above, then commit and push `main`.
 7. **Check it live.** Wait a minute, open the landing page, follow the new link and play one round. If the old version shows, reload: browsers may keep files for up to 10 minutes.
 

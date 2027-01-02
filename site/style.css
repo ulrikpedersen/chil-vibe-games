@@ -38,6 +38,14 @@ a:focus-visible{outline:4px solid #fff;outline-offset:4px}
 .game li b{display:block;font-size:20px;font-weight:800}
 .go{display:flex;flex-wrap:wrap;gap:18px 26px;align-items:center}
 .alt{color:var(--cream);font-weight:800;padding:10px 0;text-underline-offset:4px}
+/* Optional: a group picture that links to the game's characters, and a second row under it */
+.game{position:relative}
+.game:has(>.edge){padding-bottom:clamp(110px,14vw,190px)}
+.game p+.go{margin-top:28px}
+.cast{display:block;position:relative;padding-bottom:44px}
+.cast img{width:100%;border:clamp(3px,.5vw,6px) solid var(--ink);border-radius:clamp(20px,3vw,40px);box-shadow:0 10px 0 var(--ink)}
+.cast .btn{position:absolute;left:50%;bottom:0;translate:-50% 0;white-space:nowrap;background:var(--cream);font-size:clamp(20px,2vw,24px);padding:14px 26px 15px}
+.more{margin-top:clamp(40px,5vw,64px)}
 .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.4vw,18px);align-items:center}
 .shots img{border:clamp(3px,.5vw,6px) solid var(--ink);border-radius:clamp(14px,2.2vw,28px);box-shadow:0 10px 0 var(--ink)}
 .shots img:nth-child(1){transform:rotate(-4deg) translateY(14px)}

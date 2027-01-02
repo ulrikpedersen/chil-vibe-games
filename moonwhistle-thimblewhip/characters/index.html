@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Meet the characters of Moonwhistle Thimblewhip</title>
+<meta name="description" content="Meet the two witches, two cats and seven oddballs of Moonwhistle Thimblewhip. Turn them round, poke them, then play the game.">
+<meta name="theme-color" content="#2a1230">
+<link rel="icon" href="../art/tilly.webp">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Nunito:wght@600;800&display=swap">
+<style>
+:root{--ink:#2a1230;--cream:#fff6e3;--gold:#ffc93c}
+*{box-sizing:border-box;min-width:0;margin:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{color-scheme:dark;background:var(--ink);color:var(--cream);font:600 16px/1.45 Nunito,ui-rounded,system-ui,sans-serif;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr);overflow:hidden}
+#stage{position:relative;overflow:hidden;background:#33245f}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+canvas:active{cursor:grabbing}
+#note{position:absolute;left:16px;right:16px;top:45%;text-align:center}
+#tip{position:absolute;left:0;right:0;bottom:24px;text-align:center;font-size:14px;color:var(--cream);text-shadow:0 1px 4px var(--ink),0 0 2px var(--ink);pointer-events:none}
+.turn{position:absolute;bottom:10px;width:48px;height:48px;border:0;border-radius:50%;background:var(--ink);color:var(--cream);display:grid;place-items:center;cursor:pointer}
+.turn svg{width:22px;fill:none;stroke:currentColor;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+#prev{left:10px}#next{right:10px}
+main{padding:14px 0 max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;max-height:56vh;max-height:56dvh}
+#words{padding:0 18px;min-height:216px;overflow-y:auto}
+h1{font:400 clamp(28px,8vw,46px)/1.05 Caprasimo,Georgia,serif;text-wrap:balance}
+#role{color:var(--gold);font-weight:800;margin:2px 0 8px}
+#job{margin-top:8px;font-weight:800}
+#act{margin:0 18px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#play{display:grid;place-items:center;min-height:48px;border-radius:16px;background:var(--gold);color:var(--ink);font:400 19px/1.2 Caprasimo,Georgia,serif;text-align:center;text-decoration:none;padding:10px 12px}#play:active{transform:translateY(2px)}
+button{font:inherit}
+#poke{width:100%;min-height:48px;border:2px solid var(--gold);border-radius:16px;background:none;color:var(--gold);font:400 19px/1.2 Caprasimo,Georgia,serif;cursor:pointer;padding:8px 12px}
+#poke:active{transform:translateY(2px)}
+nav{display:flex;gap:8px;overflow-x:auto;padding:0 18px 2px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid #6d4a78;background:none;color:var(--cream);font-weight:800;cursor:pointer}
+nav button[aria-current=true]{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(min-width:820px){body{grid-template:minmax(0,1fr)/minmax(0,1fr) min(400px,40vw)}
+  main{max-height:none;justify-content:center;padding:32px 12px;gap:24px}#words{min-height:0}#words p{font-size:18px}nav{flex-wrap:wrap}}
+@media(max-height:700px) and (max-width:819px){#words{min-height:0}main{gap:8px}}
+</style></head><body>
+<div id="stage"><canvas id="c" role="img" aria-label="The characters in 3D"></canvas><p id="note">The cast is getting dressed</p><p id="tip" hidden></p>
+  <button class="turn" id="prev" aria-label="Previous character"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
+  <button class="turn" id="next" aria-label="Next character"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button></div>
+<main><div id="words" aria-live="polite"><h1 id="name">Meet the characters</h1><p id="role"></p><p id="bio"></p><p id="job"></p></div>
+  <div id="act"><button id="poke"></button><a id="play" href="../">Play the game</a></div><nav id="nav" aria-label="Characters"></nav></main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js"}}</script>
+<script type="module">import('./page.js').catch(e=>{console.error(e);document.getElementById('note').textContent='The 3D didn’t load. Check your connection and reload.'})</script>
+</body></html>
