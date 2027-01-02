@@ -38,7 +38,15 @@ A game with several playable versions gets a subfolder for each, as Ribbitationa
 - `ribbitational-pull/v2/`: the 3D version and the one to keep improving. `js/config.js` has the tuning numbers and planet twists, `js/game.js` the rules, `js/models.js` the 3D shapes and `js/view.js` the drawing. Only the last two know about three.js, which loads from jsDelivr at a pinned version.
 - `ribbitational-pull/index.html`: redirects to `v2/`.
 
-Both versions can log each round to a database, but only when they run as a claude.ai page. On GitHub Pages there is no database: the latest 30 rounds stay in the player's own browser and nothing is sent anywhere.
+Moonwhistle Thimblewhip (`moonwhistle-thimblewhip/`) is in progress and not linked from the landing page yet. It is a three.js side-scroller:
+
+- `js/level.js`: the whole level as plain lists (ground, ledges, pests, jokes). Start here to change the level or the words.
+- `js/game.js`: the rules, with feel and difficulty numbers in `TUNE`. It draws nothing, so it also runs in Node for quick simulations.
+- `js/heroes.js` and `js/cast.js`: the characters. `js/props.js` and `js/scenery.js`: everything else you can see. `js/kit.js`: shared cartoon materials and shapes.
+- `js/view.js` draws the game, `js/main.js` has the controls, `js/sound.js` the sounds and music, `js/log.js` the play log.
+- Keep photos of real people and pets out of the repo.
+
+Both versions of Ribbitational Pull can log each round to a database, but only when they run as a claude.ai page. On GitHub Pages there is no database: the latest 30 rounds stay in the player's own browser and nothing is sent anywhere.
 
 ## Licensing and copyright
 
@@ -64,9 +72,10 @@ When in doubt, leave it out and make our own. If something doubtful is already i
 
 | What | Where | License | Source | How |
 | --- | --- | --- | --- | --- |
-| three.js 0.187.0 | `ribbitational-pull/v2/` | MIT | [mrdoob/three.js](https://github.com/mrdoob/three.js) | Loaded from jsDelivr |
-| Nunito | Landing page, Ribbitational Pull | SIL OFL 1.1 | [Google Fonts](https://fonts.google.com/specimen/Nunito) | Loaded from Google Fonts |
+| three.js 0.187.0 | `ribbitational-pull/v2/`, `moonwhistle-thimblewhip/` | MIT | [mrdoob/three.js](https://github.com/mrdoob/three.js) | Loaded from jsDelivr |
+| Nunito | Landing page, Ribbitational Pull, Moonwhistle Thimblewhip | SIL OFL 1.1 | [Google Fonts](https://fonts.google.com/specimen/Nunito) | Loaded from Google Fonts |
 | Titan One | Landing page, Ribbitational Pull | SIL OFL 1.1 | [Google Fonts](https://fonts.google.com/specimen/Titan+One) | Loaded from Google Fonts |
+| Caprasimo | Moonwhistle Thimblewhip | SIL OFL 1.1 | [Google Fonts](https://fonts.google.com/specimen/Caprasimo) | Loaded from Google Fonts |
 
 Everything else, including all artwork, 3D models and sounds, was made for this project.
 

@@ -1,0 +1,28 @@
+// ---------- Sound: effects and a little waltz, all made with the browser's own synthesiser ----------
+let ac,out,mus,muted=false,mode='meadow',beat=0,nextT=0,timer;
+export const wake=()=>{try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();out=ac.createGain();const c=ac.createDynamicsCompressor();out.connect(c).connect(ac.destination);mus=ac.createGain();mus.gain.value=.3;mus.connect(out);out.gain.value=muted?0:.4}if(ac.state!=='running')ac.resume()}catch{}};
+export const hush=()=>{try{ac?.suspend()}catch{}};
+export const setMuted=m=>{muted=m;if(out)out.gain.value=m?0:.4};export const soundState=()=>muted?'muted':ac?ac.state:'none';
+function tone(a,len,f,g=f,type='sine',vol=.4,dest=out){const o=ac.createOscillator(),v=ac.createGain(),t=Math.max(ac.currentTime,a);o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,g),t+len);v.gain.setValueAtTime(.0001,t);v.gain.linearRampToValueAtTime(vol,t+.012);v.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(v).connect(dest);o.start(t);o.stop(t+len+.03)}
+let noise;function hiss(a,len,f,g,vol=.4,q=1){if(!noise){noise=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}const s=ac.createBufferSource(),b=ac.createBiquadFilter(),v=ac.createGain(),t=Math.max(ac.currentTime,a);s.buffer=noise;s.loop=true;b.type='bandpass';b.Q.value=q;b.frequency.setValueAtTime(f,t);b.frequency.exponentialRampToValueAtTime(g,t+len);v.gain.setValueAtTime(vol,t);v.gain.exponentialRampToValueAtTime(.0001,t+len);s.connect(b).connect(v).connect(out);s.start(t,Math.random()*.5);s.stop(t+len+.02)}
+let gi=0,gt=0;const scale=[523,587,659,784,880,1047,1175,1319,1568];
+const FX={
+  jump:t=>tone(t,.16,300,560,'triangle',.28),land:t=>tone(t,.08,150,80,'sine',.3),sneeze:t=>{hiss(t,.35,2600,500,.9);tone(t,.2,650,170,'sawtooth',.14)},boing:t=>{tone(t,.24,220,720,'triangle',.35);tone(t+.06,.2,330,900,'sine',.2)},
+  shroom:t=>{tone(t,.4,150,900,'sine',.5);tone(t+.05,.35,300,1200,'triangle',.2)},swap:t=>{[660,880,1175].forEach((f,i)=>tone(t+i*.05,.16,f,f*1.02,'triangle',.25))},bolt:t=>{tone(t,.2,1300,2100,'sine',.22);hiss(t,.14,4200,2200,.2)},burst:t=>{hiss(t,.28,500,2600,.5);[784,988,1319].forEach((f,i)=>tone(t+i*.035,.18,f,f*1.1,'triangle',.2))},
+  fizz:t=>hiss(t,.12,3000,900,.2),zapped:t=>{hiss(t,.2,900,3000,.5);tone(t+.05,.25,520,1040,'triangle',.3);tone(t+.16,.14,1240,1000,'square',.06)},stomp:t=>tone(t,.14,260,110,'square',.16),giggle:t=>{if(t-gt>.9)gi=0;gt=t;const f=scale[gi++%scale.length];tone(t,.07,f,f*1.15,'triangle',.24);tone(t+.07,.1,f*1.25,f*1.2,'triangle',.2)},
+  heart:t=>[523,659,784].forEach((f,i)=>tone(t+i*.07,.2,f,f,'sine',.3)),hurt:t=>{tone(t,.3,500,170,'triangle',.4);hiss(t,.1,700,300,.4)},fell:t=>tone(t,.5,700,120,'sine',.35),back:t=>[392,523,659].forEach((f,i)=>tone(t+.15+i*.1,.2,f,f,'triangle',.25)),bonk:t=>tone(t,.09,210,120,'square',.14),
+  bloom:t=>[523,659,784,1047,1319].forEach((f,i)=>tone(t+i*.06,.25,f,f*1.02,'triangle',.24)),chest:t=>{tone(t,.12,180,260,'sawtooth',.12);[659,784,1047].forEach((f,i)=>tone(t+.1+i*.07,.2,f,f,'triangle',.25))},hoot:t=>{tone(t,.22,390,350,'sine',.5);tone(t+.3,.4,390,330,'sine',.5)},save:t=>[659,880].forEach((f,i)=>tone(t+i*.12,.3,f,f,'sine',.3)),
+  talk:t=>{for(let i=0;i<5;i++)tone(t+i*.07,.06,300+Math.random()*260,340+Math.random()*200,'triangle',.18)},door:t=>{hiss(t,.9,160,90,.9);tone(t+.8,.3,90,45,'sine',.6)},gate:t=>{hiss(t,.3,200,100,.8);tone(t+.2,.3,80,40,'sine',.7)},squeak:t=>tone(t,.12,1700,2300,'sine',.12),
+  leap:t=>tone(t,.4,140,420,'triangle',.25),stamp:t=>{tone(t,.35,120,36,'sine',.9);hiss(t,.14,420,140,.9)},noink:t=>[420,370,320,240].forEach((f,i)=>tone(t+.15+i*.16,.18,f,f*.94,'triangle',.28)),clink:t=>tone(t,.12,1900,1700,'square',.07),thump:t=>{tone(t,.3,200,60,'sine',.7);[784,988,1175,1568].forEach((f,i)=>tone(t+.05+i*.05,.2,f,f,'triangle',.24))},
+  won:t=>[523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(t+.3+i*.13,.35,f,f,'triangle',.3)),done:t=>[523,523,659,784,659,784,1047].forEach((f,i)=>tone(t+i*.15,.4,f,f,'triangle',.3)),join:t=>[587,740,880].forEach((f,i)=>tone(t+.1+i*.09,.25,f,f,'triangle',.22))};
+export function play(ev){if(!ac||ac.state!=='running'||muted)return;const t=ac.currentTime;for(const e of ev)try{FX[e[0]]?.(t,e)}catch{}}
+// A lopsided waltz in A minor. Each bar: a low note, two soft plucks, and a tune that wanders over the top.
+const n=k=>440*2**((k-69)/12),BARS={
+  meadow:{bpm:152,b:[[45,60,64],[41,60,65],[43,59,62],[48,60,64],[45,60,64],[41,57,60],[40,56,62],[45,57,60]],m:[[76,0,72],[77,76,72],[74,0,71],[72,74,76],[81,0,76],[77,76,74],[71,74,80],[76,0,0]]},
+  cave:{bpm:104,b:[[45,57,64],[44,56,64],[43,55,62],[42,54,60]],m:[[0,0,88],[0,86,0],[83,0,0],[0,84,0]]},
+  beige:{bpm:126,b:[[45,57,60],[45,57,60],[44,56,62],[44,56,62]],m:[[69,0,69],[0,69,0],[68,0,68],[0,71,0]]},
+  boss:{bpm:196,b:[[45,57,60],[45,57,61],[46,58,62],[44,56,59]],m:[[69,72,76],[75,0,72],[70,74,77],[76,75,74]]}};
+export const music=m=>{if(m!==mode){mode=m;beat=0}};
+export const startMusic=()=>{clearInterval(timer);timer=setInterval(()=>{if(!ac||ac.state!=='running'||muted||!mode||document.hidden)return;const M=BARS[mode],d=60/M.bpm;if(nextT<ac.currentTime)nextT=ac.currentTime+.05;while(nextT<ac.currentTime+.25){const bar=Math.floor(beat/3),i=beat%3,c=M.b[bar%M.b.length],u=M.m[bar%M.m.length][i];
+  if(i===0)tone(nextT,d*1.6,n(c[0]),n(c[0]),'triangle',.5,mus);else{tone(nextT,d*.6,n(c[1]),n(c[1]),'triangle',.2,mus);tone(nextT,d*.6,n(c[2]),n(c[2]),'triangle',.2,mus)}
+  if(u&&(Math.floor(bar/8)%3!==2||mode==='boss')){tone(nextT,d*1.1,n(u),n(u),'sine',.34,mus);tone(nextT,d*.35,n(u+12),n(u+12),'sine',.1,mus)}beat++;nextT+=d}},60)};

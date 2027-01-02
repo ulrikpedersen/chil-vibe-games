@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Moonwhistle Thimblewhip</title>
+<meta name="claude:search" content="Moonwhistle Thimblewhip is a silly 3D side-scrolling adventure for phones and computers. Two trainee witches, one who jumps high and one who is small and bouncy, run, jump, swap places and cast spells through a moonlit meadow, a dark cave and a beige bureau to beat a giant rubber stamp called Baron von Beige. Collect giggling moons and find hidden jokes. A platformer with a cartoon look and inked outlines, drawn with three.js.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Nunito:wght@800&display=swap">
+<style>
+:root{--ink:#2a1230;--cream:#fff6e3;--gold:#ffc93c}
+*{box-sizing:border-box;min-width:0;margin:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{position:fixed;inset:0;color-scheme:dark;background:#2a2468;color:var(--cream);font:800 17px/1.35 Nunito,ui-rounded,system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+h1,h2,.big{font-family:Caprasimo,Georgia,serif;font-weight:400;line-height:1}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+svg{display:block}
+#hud{position:absolute;top:10px;left:12px;right:68px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;pointer-events:none}
+#hearts{display:flex;gap:2px}#hearts svg{width:26px;height:26px;fill:#ff5c7a;stroke:var(--ink);stroke-width:2.500;stroke-linejoin:round}#hearts .gone{fill:var(--ink);opacity:.45}
+.count{display:flex;gap:6px;align-items:center;font:400 22px/1 Caprasimo,Georgia,serif;paint-order:stroke fill;-webkit-text-stroke:5px var(--ink)}.count svg{width:24px;height:24px;stroke:var(--ink);stroke-width:2.200;stroke-linejoin:round}
+#boss{width:100%;display:flex;gap:6px;align-items:center;font:400 18px/1 Caprasimo,Georgia,serif;paint-order:stroke fill;-webkit-text-stroke:5px var(--ink)}#boss i{width:34px;height:14px;border-radius:5px;background:#d8343a;border:3px solid var(--ink)}#boss .gone{background:#8f7b63}
+#pause{position:absolute;top:8px;right:10px;width:48px;height:48px;border:0;border-radius:50%;background:var(--ink);display:grid;place-items:center}#pause svg{width:20px;fill:var(--cream)}
+#say{position:absolute;top:88px;left:50%;width:min(460px,calc(100% - 24px));transform:translateX(-50%);background:var(--cream);color:var(--ink);border:4px solid var(--ink);border-radius:20px;padding:10px 16px 12px;pointer-events:none;box-shadow:0 5px 0 var(--ink)}
+#who{font:400 17px/1.2 Caprasimo,Georgia,serif;color:#a82c54}
+#pad{position:absolute;inset:0;touch-action:none}
+#pad div{display:none;position:absolute;border-radius:50%;background:rgba(42,18,48,.62);border:3px solid rgba(255,246,227,.55);place-items:center}
+.touch #pad div{display:grid}
+#pad svg{width:46%;fill:none;stroke:var(--cream);stroke-width:3.500;stroke-linecap:round;stroke-linejoin:round}#pad .on{background:var(--gold);border-color:var(--ink)}#pad .on svg{stroke:var(--ink)}
+#left,#right{width:78px;height:78px;bottom:30px}#left{left:12px}#right{left:100px}
+#jump{width:92px;height:92px;right:12px;bottom:24px}#cast{width:72px;height:72px;right:96px;bottom:96px}#swap{width:64px;height:64px;right:18px;bottom:128px}
+#swap svg{width:70%;stroke-width:2.500;stroke:var(--ink)}#pad[data-hero=maren] #swap .m,#pad[data-hero=tilly] #swap .t{opacity:.35}
+.card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(360px,calc(100% - 32px));max-height:calc(100% - 24px);overflow:auto;background:var(--cream);color:var(--ink);border:5px solid var(--ink);border-radius:28px;padding:22px 20px;box-shadow:0 8px 0 var(--ink);text-align:center}
+.card h2{font-size:31px;margin-bottom:12px}
+.go{display:block;width:100%;min-height:54px;border:0;border-radius:18px;background:var(--gold);color:var(--ink);font:400 22px/1.2 Caprasimo,Georgia,serif;box-shadow:0 5px 0 var(--ink);border:3px solid var(--ink);margin-top:14px;padding:8px 14px}.go:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+.quiet{background:none;border:0;min-height:44px;padding:6px 14px;margin-top:8px;text-decoration:underline;text-underline-offset:4px}
+dl{display:grid;grid-template-columns:1fr auto;gap:7px 12px;text-align:left;margin:14px 0}dd{font-family:Caprasimo,Georgia,serif;font-weight:400;font-size:20px;text-align:right}
+#title{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:max(9vh,64px) 20px 30px;text-align:center}
+h1{font-size:clamp(38px,12.5vw,84px);line-height:.98;paint-order:stroke fill;-webkit-text-stroke:10px var(--ink);text-shadow:0 6px 0 var(--ink);transform:rotate(-3deg)}
+h1 span{display:block}h1 span+span{color:var(--gold)}
+#title div{width:min(360px,100%)}#title p{background:var(--ink);border-radius:18px;padding:10px 16px}#title .quiet{text-shadow:0 1px 6px var(--ink),0 0 2px var(--ink)}
+#keys{margin-top:8px;font-size:15px}.touch #keys{display:none}
+@media(max-height:480px){#title{padding:12px 20px}h1{font-size:44px}h1 span{display:inline}#title .quiet{display:none}#say{top:50px}.card{padding:12px 20px}.card h2{font-size:24px;margin-bottom:4px}dl{margin:6px 0;gap:2px 12px}.go{min-height:46px;margin-top:8px}#left,#right{bottom:16px}#jump{bottom:12px}#cast{right:112px;bottom:22px}#swap{bottom:112px}}
+@media(min-width:900px){#say{top:20px}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="heart" viewBox="0 0 24 24"><path d="M12 20.500C5 15.500 2.500 12 2.500 8.300A4.800 4.800 0 0 1 12 6.700a4.800 4.800 0 0 1 9.500 1.600C21.500 12 19 15.500 12 20.500z"/></symbol></svg>
+<canvas id="c" role="img" aria-label="Moonwhistle Thimblewhip, a side-scrolling game"></canvas>
+<div id="hud" hidden><div id="hearts" role="img"></div>
+  <div class="count"><svg viewBox="0 0 24 24" fill="#ffe27a"><path d="M15.500 2.500a10 10 0 1 0 6 14.500A8.500 8.500 0 0 1 15.500 2.500z"/></svg><span id="giggles">0</span></div>
+  <div class="count"><svg viewBox="0 0 24 24" fill="#c9a06c"><path d="M4 3l4 3h8l4-3v11a8 8 0 0 1-16 0z"/><circle cx="8.700" cy="11" r="2.600" fill="#fff6e3"/><circle cx="15.300" cy="11" r="2.600" fill="#fff6e3"/></svg><span id="hoots">0/3</span></div>
+  <div id="boss" hidden>Baron von Beige <i></i><i></i><i></i></div></div>
+<div id="pad" hidden data-hero="maren"><div id="left"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></div><div id="right"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></div>
+  <div id="jump"><svg viewBox="0 0 24 24"><path d="M12 20V5M5 11l7-7 7 7"/></svg></div><div id="cast"><svg viewBox="0 0 24 24"><path d="M12 2.500l2.900 6.300 6.800.8-5 4.700 1.300 6.800-6-3.400-6 3.400 1.300-6.800-5-4.700 6.800-.8z"/></svg></div>
+  <div id="swap"><svg viewBox="0 0 40 30"><g class="m" fill="#5f7fe8"><path d="M3 20L10 3q2-2 4 1l4 16z"/><path d="M1 21h20" stroke="#5f7fe8" stroke-width="5"/></g><g class="t" fill="#a07fe8"><path d="M23 25l4-12q4-5 9 0-3 0-3 3l3 9z"/><path d="M20 26h18" stroke="#a07fe8" stroke-width="5"/></g></svg></div></div>
+<div id="say" role="status" hidden><div id="who"></div><div id="what"></div></div>
+<button id="pause" class="plain" aria-label="Pause" hidden><svg viewBox="0 0 24 24"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg></button>
+<div id="title"><h1><span>Moonwhistle</span><span>Thimblewhip</span></h1><div><p>Baron von Beige has denied the moon its mischief. Two trainee witches would like a word.</p><p id="loading" style="margin-top:12px">Waking the moon</p><button id="play" class="go plain" hidden>Start making mischief</button><p id="keys">Arrows to walk, Space to jump, X to cast, C to swap witches</p><button class="quiet mute plain"><span></span></button></div></div>
+<div id="paused" class="card" hidden><h2>Tea break</h2><p>The pests are on their break too.</p><button id="resume" class="go plain">Back to mischief</button><button class="quiet mute plain"><span></span></button><button id="restart" class="quiet plain">Start again from the beginning</button></div>
+<div id="end" class="card" hidden><h2>Whimsy approved!</h2><p id="verdict"></p><dl><dt>Giggles set free</dt><dd id="eg"></dd><dt>Hidden hoots</dt><dd id="eh"></dd><dt>Boots found</dt><dd id="eb"></dd><dt>Time</dt><dd id="et"></dd></dl><p id="record"></p><button id="again" class="go plain">Play again</button></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js"}}</script>
+<script type="module">import('./js/main.js').catch(e=>{console.error(e);document.getElementById('loading').textContent='The game didn’t load. Check your connection and reload.'})</script>
+</body></html>
