@@ -90,13 +90,13 @@ function drawHero(G,dt){const p=G.p,h=hero[G.hero],r=h.rig,c=G.hero;
   const cheer=G.done>0,spd=Math.abs(p.vx)/TUNE.run,air=!p.on;turn=lerp(turn,cheer?0:p.face*(air||spd>.1?1.020:.62),1-Math.exp(-dt*16));run+=p.vx*p.face*dt*.0385*(c==='tilly'?1.250:1);
   h.o.position.set(p.x,p.y+(cheer?Math.abs(sin(clock*6))*26:0),0);h.in.rotation.set(0,turn,0);h.tick(clock,99);
   const wk=air?0:Math.min(1,spd),s=sin(run),pop=1+Math.max(0,.35-castPop)*sin(castPop*26)*.8,land=p.landT<.25&&!air?sin(p.landT/.25*PI)*.16*(1-wk*.5):0,st=air?clamp(p.vy/5200,-.09,.12):0;
-  h.in.scale.set(.9*(1-st+land)*pop,.9*(1+st-land)*(2-pop),.9*(1-st+land)*pop);h.in.rotation.x=0;
-  r.legs.forEach((l,i)=>{const m=i?1:-1;l.rotation.x=air?(p.vy>0?(i?.9:-.35):(i?.45:-.55)):s*m*.95*wk;l.position.y+=0});
+  r.top.position.y=0;h.in.scale.set(.9*(1-st+land)*pop,.9*(1+st-land)*(2-pop),.9*(1-st+land)*pop);h.in.rotation.x=0;
+  r.legs.forEach((l,i)=>{const m=i?1:-1;l.rotation.x=air?(p.vy>0?(i?.9:-.35):(i?.45:-.55)):s*m*.95*wk;});
   r.top.position.y+=wk*Math.abs(cos(run))*4.500;r.top.rotation.x=wk*.13+(air?-.06:0);
   const ca=p.castT<.3?sin(Math.min(1,p.castT/.3)*PI):0;
   r.L.rotation.x=-s*-.9*wk;r.R.rotation.x=-s*.9*wk;if(air){r.L.rotation.z-=.75+(p.vy<0?.5:0);r.R.rotation.z+=.75+(p.vy<0?.5:0)}
   if(c==='maren')r.R.rotation.x-=ca*1.900;else{r.L.rotation.z-=ca*1.300;r.R.rotation.z+=ca*1.300;r.hang.forEach(q=>q.scale.multiplyScalar(1+ca*.45))}
-  r.hang.forEach((q,i)=>{q.rotation.x+=-wk*.25+clamp(-p.vy/2600,-.3,.4);q.rotation.z+=sin(run*2+i)*.06*wk});if(cheer){r.L.rotation.z=-1.900;r.R.rotation.z=1.900}
+  r.hang.forEach((q,i)=>{q.rotation.x=-wk*.25+clamp(-p.vy/2600,-.3,.4);q.rotation.z+=sin(run*2+i)*.06*wk});if(cheer){r.L.rotation.z=-1.900;r.R.rotation.z=1.900}
   h.in.visible=!(p.inv>0&&p.inv<TUNE.safe-.1&&sin(clock*38)>.35);
   let g=-999;for(const q of L.GROUND)if(p.x>q[0]-10&&p.x<q[1]+10&&q[2]<=p.y+3)g=Math.max(g,q[2]);for(const q of L.LEDGES)if(p.x>q[0]&&p.x<q[1]&&q[2]<=p.y+3)g=Math.max(g,q[2]);if(p.ride==='tray'||p.ride==='cushion')g=p.y;
   heroShadow.visible=g>-900;const sh=clamp(1-(p.y-g)/420,.35,1);heroShadow.position.set(p.x,g+1.500,0);heroShadow.scale.set(30*sh,18*sh,1);
@@ -158,4 +158,4 @@ function draw(G,dt,playing){
 function party(k){const s=L.PARTY.find(q=>q[0]===k),a=pal[k];if(clock-a.poked>4+s[1]%5)a.poked=clock;a.in.scale.setScalar({newt:.85,gloria:.85,wick:.62,dustin:.72,chester:.72,ginger:.8}[k]);a.in.position.set(0,0,0);place(a,s[1],60,k==='ginger'?-10:-50)}
 // Draw everything once behind the title, so nothing stutters the first time it appears
 function warm(){const v=[];scene.traverse(o=>{v.push([o,o.visible,o.frustumCulled]);o.visible=true;o.frustumCulled=false});renderer.compile(scene,camera);renderer.render(scene,camera);for(const[o,a,b]of v){o.visible=a;o.frustumCulled=b}}
-return{draw,reset,warm,lower(){if(sharp>1){sharp=Math.max(1,sharp-.5);size()}},get sharp(){return sharp},renderer}}
+return{draw,reset,warm,hero,lower(){if(sharp>1){sharp=Math.max(1,sharp-.5);size()}},get sharp(){return sharp},renderer}}
