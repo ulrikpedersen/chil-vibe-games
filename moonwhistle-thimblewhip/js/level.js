@@ -24,14 +24,14 @@ export const HEARTS=[[3130,44],[4060,420],[5790,420],[7030,420]];
 export const SHROOMS=[[3580,0]];
 export const BUDS=[[1120,0],[1780,0],[2330,0],[3830,270],[5330,120],[6700,60],[7180,60]];
 export const PESTS=[
-  {k:'stapler',x:1600,y:0,a:1440,b:1720},{k:'stapler',x:2560,y:0,a:2480,b:2700},
+  {k:'stapler',x:1560,y:0,a:1440,b:1630},{k:'stapler',x:2560,y:0,a:2480,b:2700},
   {k:'bat',x:2470,y:330,hue:1},{k:'bat',x:4200,y:520,hue:2},{k:'stapler',x:4540,y:120,a:4460,b:4880},
   {k:'bat',x:5470,y:370,hue:0},{k:'bat',x:5900,y:440,hue:1},{k:'stapler',x:6640,y:60,a:6590,b:6780},{k:'stapler',x:6900,y:60,a:6800,b:6960},{k:'bat',x:6760,y:330,hue:2}];
 export const TRAY={a:6170,b:6450,y:205,w:110,t:3.4};           // the in-tray that glides to and fro; t = seconds each way
 export const CUSHION={x:2400,w:110,y0:34,y1:300};              // Ginger's cushion rises while you stand on it
 export const CHESTS=[{x:4560,y:120},{x:4665,y:120,chester:true},{x:4770,y:120}];
 export const MAP={x:4870,y:452},SWITCH={x:4915,y:120},DOOR={x0:5010,x1:5040,y0:120,y1:660};
-export const GLORIA=[{x:2850,y:0,say:'Parcel for you! It’s your progress. I’ve saved it.'},{x:5150,y:120,say:'Same-century delivery, as promised. Progress saved.'},{x:7130,y:60,say:'Sign here. Lovely. Your progress is saved, and good luck in there.'}];
+export const GLORIA=[{x:1710,y:0,say:'Progress, signed for and saved. Mind the gap. It doesn’t mind you.'},{x:2850,y:0,say:'Parcel for you! It’s your progress. I’ve saved it.'},{x:5150,y:120,say:'Same-century delivery, as promised. Progress saved.'},{x:7130,y:60,say:'Sign here. Lovely. Your progress is saved, and good luck in there.'}];
 // Hoots are the hidden jokes
 export const HOOTS=[
   {id:'sock',x:-330,y:0,r:90,say:'“Genuine human treasures!” says the stall. In stock: one (1) left sock.'},
