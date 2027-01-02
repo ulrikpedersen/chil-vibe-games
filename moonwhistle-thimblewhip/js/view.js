@@ -87,6 +87,12 @@ function events(G){const p=G.p;for(const[k,x,y,z]of G.ev){
 
 function place(a,x,y,z,ry=0){a.x=x;a.y=y;a.z=z;const vis=Math.abs(x-cam.x)<viewW/2+170&&Math.abs(y-cam.y)<viewH;a.o.visible=vis;if(vis){a.o.position.set(x,y,z);a.in.rotation.y=ry;a.tick(clock+(a.in.id%7),clock-a.poked)}return vis}
 
+// Tilly's curls sit on springs: they lag behind when she rises, float when she drops and wobble when she lands. They never turn.
+const boing=[[21,.2],[24,.2],[19,.28]].map(([w,z])=>({w,z,y:0,v:0}));
+function curls(parts,y,ca,dt){parts.forEach((q,i)=>{const b=boing[i];if(Math.abs(b.y-y)>160){b.y=y;b.v=0}
+  for(let n=Math.ceil(dt*120),h=dt/n;n-->0;){b.v+=((y-b.y)*b.w*b.w-2*b.z*b.w*b.v)*h;b.y+=b.v*h}
+  const o=Math.tanh((b.y-y)/11),k=1+ca*(i<2?.45:.15);q.position.y=o*(i<2?8:4);q.scale.y*=k*(1-o*.16);q.scale.x*=k*(1+o*.1);q.scale.z*=k*(1+o*.1)})}
+
 function drawHero(G,dt){const p=G.p,h=hero[G.hero],r=h.rig,c=G.hero;
   for(const k in hero)hero[k].o.visible=k===c;if(lastHero!==c){lastHero=c;castPop=0}castPop+=dt;
   const cheer=G.done>0,spd=Math.abs(p.vx)/TUNE.run,air=!p.on;turn=lerp(turn,cheer?0:p.face*(air||spd>.1?1.020:.62),1-Math.exp(-dt*16));run+=p.vx*p.face*dt*.0385*(c==='tilly'?1.250:1);
@@ -97,7 +103,7 @@ function drawHero(G,dt){const p=G.p,h=hero[G.hero],r=h.rig,c=G.hero;
   r.top.position.y+=wk*Math.abs(cos(run))*4.500;r.top.rotation.x=wk*.13+(air?-.06:0);
   const ca=p.castT<.3?sin(Math.min(1,p.castT/.3)*PI):0;
   r.L.rotation.x=-s*-.9*wk;r.R.rotation.x=-s*.9*wk;if(air){r.L.rotation.z-=.75+(p.vy<0?.5:0);r.R.rotation.z+=.75+(p.vy<0?.5:0)}
-  if(c==='maren')r.R.rotation.x-=ca*1.900;else{r.L.rotation.z-=ca*1.300;r.R.rotation.z+=ca*1.300;r.hang.forEach(q=>q.scale.multiplyScalar(1+ca*.45))}
+  if(c==='maren')r.R.rotation.x-=ca*1.900;else{r.L.rotation.z-=ca*1.300;r.R.rotation.z+=ca*1.300;curls(r.curls,p.y+r.top.position.y*2.200,ca,dt)}
   r.hang.forEach((q,i)=>{q.rotation.x=-wk*.25+clamp(-p.vy/2600,-.3,.4);q.rotation.z+=sin(run*2+i)*.06*wk});if(cheer){r.L.rotation.z=-1.900;r.R.rotation.z=1.900}
   h.in.visible=!(p.inv>0&&p.inv<TUNE.safe-.1&&sin(clock*38)>.35);
   let g=-999;for(const q of L.GROUND)if(p.x>q[0]-10&&p.x<q[1]+10&&q[2]<=p.y+3)g=Math.max(g,q[2]);for(const q of L.LEDGES)if(p.x>q[0]&&p.x<q[1]&&q[2]<=p.y+3)g=Math.max(g,q[2]);if(p.ride==='tray'||p.ride==='cushion')g=p.y;
@@ -161,4 +167,4 @@ function draw(G,dt,playing){
 function party(k){const s=L.PARTY.find(q=>q[0]===k),a=pal[k];if(clock-a.poked>4+s[1]%5)a.poked=clock;a.in.scale.setScalar({newt:.85,gloria:.85,wick:.62,dustin:.72,chester:.72,ginger:.8}[k]);a.in.position.set(0,0,0);place(a,s[1],60,k==='ginger'?-10:-50)}
 // Draw everything once behind the title, so nothing stutters the first time it appears
 function warm(){const v=[];scene.traverse(o=>{v.push([o,o.visible,o.frustumCulled]);o.visible=true;o.frustumCulled=false});renderer.compile(scene,camera);renderer.render(scene,camera);for(const[o,a,b]of v){o.visible=a;o.frustumCulled=b}}
-return{draw,reset,warm,hero,lower(){if(sharp>1){sharp=Math.max(1,sharp-.5);size()}},get sharp(){return sharp},renderer}}
+return{draw,reset,warm,hero,camera,lower(){if(sharp>1){sharp=Math.max(1,sharp-.5);size()}},get sharp(){return sharp},renderer}}

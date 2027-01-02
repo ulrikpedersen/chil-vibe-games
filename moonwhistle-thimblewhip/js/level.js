@@ -1,7 +1,7 @@
 // ---------- The level: every place, pest and joke. x goes right, y goes UP, a witch is about 100 units tall ----------
 // Ground is [left, right, top, look]. Ledges are thin and can be jumped through from below.
 export const GROUND=[
-  [-460,760,0,'grass'],[760,980,64,'grass'],[980,1180,0,'grass'],[1300,1900,0,'grass'],[2240,2920,0,'grass'],
+  [-460,760,0,'grass'],[760,980,64,'grass'],[980,1180,0,'grass'],[1300,1970,0,'grass'],[2240,2920,0,'grass'],
   [2920,3700,0,'rock'],[3700,3920,270,'rock'],[4420,5060,120,'rock'],
   [5060,5420,120,'grass'],[5520,5620,190,'cabinet'],[5740,5840,280,'cabinet'],[5960,6060,200,'cabinet'],
   [6560,7000,60,'grass'],[7000,7060,300,'cabinet'],[7060,9000,60,'grass']];
@@ -25,9 +25,9 @@ export const SHROOMS=[[3580,0]];
 export const BUDS=[[1120,0],[1780,0],[2330,0],[3830,270],[5330,120],[6700,60],[7180,60]];
 export const PESTS=[
   {k:'stapler',x:1560,y:0,a:1440,b:1630},{k:'stapler',x:2560,y:0,a:2480,b:2700},
-  {k:'bat',x:2470,y:330,hue:1},{k:'bat',x:4200,y:520,hue:2},{k:'stapler',x:4540,y:120,a:4460,b:4880},
-  {k:'bat',x:5470,y:370,hue:0},{k:'bat',x:5900,y:440,hue:1},{k:'stapler',x:6640,y:60,a:6590,b:6780},{k:'stapler',x:6900,y:60,a:6800,b:6960},{k:'bat',x:6760,y:330,hue:2}];
-export const TRAY={a:6170,b:6450,y:205,w:110,t:3.4};           // the in-tray that glides to and fro; t = seconds each way
+  {k:'bat',x:2470,y:330,hue:1},{k:'stapler',x:4540,y:120,a:4460,b:4880},
+  {k:'bat',x:5900,y:440,hue:1},{k:'stapler',x:6640,y:60,a:6590,b:6780},{k:'stapler',x:6900,y:60,a:6800,b:6960},{k:'bat',x:6760,y:330,hue:2}];
+export const TRAY={a:6170,b:6450,y:205,w:150,t:4};           // the in-tray that glides to and fro; t = seconds each way
 export const CUSHION={x:2400,w:110,y0:34,y1:300};              // Ginger's cushion rises while you stand on it
 export const CHESTS=[{x:4560,y:120},{x:4665,y:120,chester:true},{x:4770,y:120}];
 export const MAP={x:4870,y:452},SWITCH={x:4915,y:120},DOOR={x0:5010,x1:5040,y0:120,y1:660};

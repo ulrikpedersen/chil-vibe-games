@@ -1,7 +1,7 @@
 // ---------- Play log ----------
 // One small summary per go: where you got hurt, fell or got stuck. On a claude.ai page it goes to the page's own database ("runs"), for tuning.
 // Anywhere else it stays in this browser and nothing is sent.
-const BUILD=3,QK='mwtw-log',mem={};
+const BUILD=4,QK='mwtw-log',mem={};
 export const store={get(k){try{return localStorage.getItem(k)??mem[k]??null}catch{return mem[k]??null}},set(k,v){mem[k]=v;try{localStorage.setItem(k,v)}catch{}}};
 const read=()=>{try{return JSON.parse(store.get(QK))||[]}catch{return[]}};
 let R=null,db=null,busy=false;

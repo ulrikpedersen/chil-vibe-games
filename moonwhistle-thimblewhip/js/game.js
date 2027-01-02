@@ -2,11 +2,12 @@
 import * as L from './level.js';
 export const TUNE={
   gravity:2050,fall:-980,run:325,ground:2900,air:2100,   // movement
-  coyote:.12,buffer:.15,cut:.42,                         // jump forgiveness: after an edge, before landing, and how much a short tap cuts
+  coyote:.16,buffer:.2,cut:.42,                         // jump forgiveness: after an edge, before landing, and how much a short tap cuts
   sneeze:690,wall:[390,770],shroom:1210,stomp:620,       // Dustin's boost, Tilly's wall bounce (sideways, up), mushrooms, bopping a pest
-  hearts:4,safe:1.5,                                     // hearts, and seconds of safety after a knock
+  hearts:4,safe:2.2,fell:0,                              // hearts, seconds of safety after a knock, and hearts lost by falling (none: this is the first level)
+  stapler:[48,75],bat:{aim:.85,swoop:1.5,rest:3,lead:0}, // staplers: strolling and spotting you. Memo bats: warning, dive, pause, and how far ahead they aim
   bolt:{speed:760,life:.62,wait:.34},burst:{r:125,wait:.5},
-  baron:{hp:3,leaps:[2,3,3],rest:[.75,.6,.5],dizzy:[3.4,3,2.8],wave:[250,275,300]}};
+  baron:{hp:3,leaps:[1,2,2],rest:[1.100,1,.9],dizzy:[4.500,4.200,4],wave:[190,205,220],bats:[0,0,1]}};
 export const HERO={maren:{w:34,h:104,jump:890},tilly:{w:34,h:76,jump:775}};
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),toward=(v,to,d)=>v<to?Math.min(to,v+d):Math.max(to,v-d);
 
@@ -41,9 +42,9 @@ function back(G){const p=G.p;G.falls++;G.hearts=TUNE.hearts;Object.assign(p,{x:G
 function zap(G,e){e.dead=G.t||.001;G.bops++;G.ev.push(['zapped',e.x,e.y+20,G.bops]);if(!e.extra)for(let i=0;i<2;i++)G.loose.push({x:e.x,y:e.y+40,vx:(i?1:-1)*90,vy:330,t:0})}
 function bud(G,i){if(G.buds[i])return;G.buds[i]=G.t;const[x,y]=L.BUDS[i];G.ev.push(['bloom',x,y+60]);for(let k=0;k<3;k++)G.loose.push({x,y:y+70,vx:(k-1)*110,vy:380+(k===1)*70,t:0})}
 function hitBaron(G){const b=G.baron;if(b.mode!=='dizzy'){if(b.hurt>.5){b.hurt=.3;G.ev.push(['clink',b.x,b.y+120]);once(G,'clink'+b.hp,'Baron','Application rejected. I still have ink!',2)}return false}
-  b.hp--;b.hurt=0;b.leaps=0;G.ev.push(['thump',b.x,b.y+110]);
+  b.hp--;b.hurt=0;b.leaps=0;if(G.hearts<TUNE.hearts){G.hearts++;G.ev.push(['heart',G.p.x,G.p.y+90])}G.ev.push(['thump',b.x,b.y+110]);
   if(b.hp<=0){b.mode='beaten';G.won=G.t;G.waves=[];for(const e of G.pests)if(e.extra&&!e.dead)zap(G,e);G.ev.push(['won',b.x,b.y+100]);say(G,'Baron','Fine. FINE. One (1) giggle. Approved.',5);for(let i=0;i<14;i++)G.loose.push({x:b.x,y:b.y+150,vx:(i-6.5)*45,vy:420+(i%3)*90,t:0})}
-  else{b.mode='rest';b.w=1;say(G,'Baron',['','Who authorised this joy?','Form 12B! In triplicate!'][b.hp],2.5);G.pests.push({k:'bat',x:b.x,y:330,hx:(L.ARENA[0]+L.ARENA[1])/2,hy:330,hue:0,dir:1,mode:'idle',w:1.5,dead:0,extra:true})}
+  else{b.mode='rest';b.w=1;say(G,'Baron',['','Who authorised this joy?','Form 12B! In triplicate!'][b.hp],2.5);if(TUNE.baron.bats[TUNE.baron.hp-b.hp])G.pests.push({k:'bat',x:b.x,y:330,hx:(L.ARENA[0]+L.ARENA[1])/2,hy:330,hue:0,dir:1,mode:'idle',w:1.5,dead:0,extra:true})}
   return true}
 
 export function step(G,I,dt){
@@ -77,7 +78,7 @@ export function step(G,I,dt){
     if(p.vy<=0&&y0>=s.y1-(s.thin?4:16)&&p.y<=s.y1){p.y=s.y1;const v=p.vy;p.vy=0;p.on=true;p.ride=s.id||null;if(!was){p.landT=0;if(v<-300)G.ev.push(['land',p.x,p.y,-v])}if(!s.id&&!s.thin&&p.x-42>s.x0&&p.x+42<s.x1)p.safe=[p.x,p.y]}
     else if(!s.thin&&p.vy>0&&p.y+H.h>s.y0&&y0+H.h<=s.y0+8){p.y=s.y0-H.h;p.vy=0;G.ev.push(['bonk'])}}
   for(const[x,y]of L.SHROOMS)if(Math.abs(p.x-x)<62&&p.vy<=0&&p.y<y+46&&p.y>y-5&&y0>=y+20){p.y=y+46;p.vy=TUNE.shroom;p.on=false;p.air=1;p.held=false;p.lastWall=0;G.ev.push(['shroom',x,y])}
-  if(p.y<-420){G.hearts--;G.knocks++;G.ev.push(['fell']);if(G.hearts<=0)back(G);else{[p.x,p.y]=p.safe;p.vx=p.vy=0;p.inv=TUNE.safe;p.on=true}}
+  if(p.y<-420){G.hearts-=TUNE.fell;G.knocks++;G.ev.push(['fell']);if(G.hearts<=0)back(G);else{[p.x,p.y]=p.safe;p.vx=p.vy=0;p.inv=TUNE.safe;p.on=true}}
 
   // Casting
   if(I.castP&&!p.wait&&!G.done){p.castT=0;G.casts++;
@@ -122,13 +123,13 @@ function talk(G,by){const S=G.say,old=S?G.t-S.from:9,open=k=>{const q=L.TALKERS.
   if(now){if(S?.key===now.key)S.until=Math.max(S.until,G.t+1.200);else if(!G.queue.length&&G.said[now.key]&&(!S||S.key&&old>1))open(now.key)}
   G.near=now?.key||null;if(G.say&&G.t>G.say.until)G.say=null}
 
-function pests(G,dt,hw,H){const p=G.p;
+function pests(G,dt,hw,H){const p=G.p,B=TUNE.bat;
   for(const e of G.pests){if(e.dead||Math.abs(e.x-p.x)>900)continue;
-    if(e.k==='stapler'){e.x+=e.dir*(Math.abs(p.x-e.x)<210&&Math.abs(p.y-e.y)<60?105:58)*dt;if(e.x<e.a)e.dir=1;if(e.x>e.b)e.dir=-1}
+    if(e.k==='stapler'){e.x+=e.dir*(Math.abs(p.x-e.x)<210&&Math.abs(p.y-e.y)<60?TUNE.stapler[1]:TUNE.stapler[0])*dt;if(e.x<e.a)e.dir=1;if(e.x>e.b)e.dir=-1}
     else{e.w-=dt;const dx=p.x-e.x;
-      if(e.mode==='idle'){e.x+=clamp((e.hx+Math.sin(G.t*1.1+e.hx)*50-e.x)*2,-170,170)*dt;e.y+=clamp((e.hy+Math.sin(G.t*2+e.hx)*16-e.y)*2,-170,170)*dt;if(e.w<=0&&Math.abs(dx)<300&&Math.abs(p.y-e.y)<420){e.mode='aim';e.w=.55;G.ev.push(['squeak',e.x,e.y])}}
-      else if(e.mode==='aim'){if(e.w<=0){e.mode='swoop';e.w=1.25;e.sx=e.x;e.sy=e.y;e.tx=p.x+p.vx*.25;e.ty=p.y+40}}
-      else{const k=1-Math.max(0,e.w)/1.25;e.x=e.sx+(e.tx-e.sx)*2*k;e.y=e.sy+(e.ty-e.sy)*Math.sin(k*Math.PI);if(k>=1){e.mode='idle';e.w=1.7}}}
+      if(e.mode==='idle'){e.x+=clamp((e.hx+Math.sin(G.t*1.1+e.hx)*50-e.x)*2,-170,170)*dt;e.y+=clamp((e.hy+Math.sin(G.t*2+e.hx)*16-e.y)*2,-170,170)*dt;if(e.w<=0&&Math.abs(dx)<300&&Math.abs(p.y-e.y)<420){e.mode='aim';e.w=B.aim;G.ev.push(['squeak',e.x,e.y])}}
+      else if(e.mode==='aim'){if(e.w<=0){e.mode='swoop';e.w=B.swoop;e.sx=e.x;e.sy=e.y;e.tx=p.x+p.vx*B.lead;e.ty=p.y+40}}
+      else{const k=1-Math.max(0,e.w)/B.swoop;e.x=e.sx+(e.tx-e.sx)*2*k;e.y=e.sy+(e.ty-e.sy)*Math.sin(k*Math.PI);if(k>=1){e.mode='idle';e.w=B.rest}}}
     const ew=e.k==='stapler'?30:22,eh=e.k==='stapler'?46:36;
     if(Math.abs(e.x-p.x)<ew+hw-4&&p.y<e.y+eh&&p.y+H.h>e.y+4){
       if(p.vy<-60&&p.y>e.y+eh*.35){p.vy=TUNE.stomp;p.air=1;p.held=false;zap(G,e);G.ev.push(['stomp',e.x,e.y+eh])}else hurt(G,e.x)}}}

@@ -55,7 +55,7 @@ function tilly(){
   const spoon=at(model([[taper([[0,-8,0],[0,20,0]],[1.500,1.300],6,8),'#c98b4a'],[ball,'#c98b4a',[0,24,0],[4.600,6.200,2]],[ball,'#a86d35',[0,24,1.200],[3,4.400,1.200]]]),-14,-14.500,9);spoon.rotation.x=.2;L.add(spoon);
   const bits=puff(20,['#ffc93c','#3f9f8a','#ff8fb5','#fff3dc'],{from:[0,76,0],push:[0,22,8],spread:58,size:2.800,fall:12,life:1.400,start:.5});
   const top=group(...w.legs,w.body,w.upper,scarf),o=group(top,bits);
-  return{o,rig:{legs:w.legs,L,R,head,top,hang:S},tick(t,p){const k=bump(p,.45,1.700),h=hop(p,.45,.95,15)+hop(p,1,1.350,7);
+  return{o,rig:{legs:w.legs,L,R,head,top,hang:[],curls:[...S,back]},tick(t,p){const k=bump(p,.45,1.700),h=hop(p,.45,.95,15)+hop(p,1,1.350,7);
     at(top,0,h,0);top.scale.set(1+bump(p,0,.45)*.07+wob(p,1.350,.07),1-bump(p,0,.45)*.1-wob(p,1.350,.07)+sin(t*2.700)*.009,1);
     const fizz=1+k*.42+wob(p,1.600,.22,18);S.forEach((s,i)=>{const m=i?1:-1;s.scale.setScalar(fizz);s.rotation.z=m*(sin(t*2.700+i)*.03+k*.28-h*.012);s.position.x=m*14});back.scale.setScalar(1+k*.14);fringe.position.y=sin(t*2.700)*.2;
     hat.position.y=15.500+k*9+wob(p,1.600,2);hat.rotation.z=-.1+sin(t*1.900)*.03+(k?sin(t*20)*.07*k:0);
